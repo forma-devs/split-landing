@@ -5,6 +5,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/get",
+      "destination": "/get.html"
+    },
+    {
       "source": "/join",
       "destination": "/join.html"
     },

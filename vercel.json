@@ -9,6 +9,10 @@
       "destination": "/get.html"
     },
     {
+      "source": "/bill/:token",
+      "destination": "/get.html"
+    },
+    {
       "source": "/join",
       "destination": "/join.html"
     },
@@ -84,7 +88,7 @@
       ]
     },
     {
-      "source": "/(join|invite)(.*)",
+      "source": "/(join|invite|bill)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

@@ -16,6 +16,9 @@
   Where they came from: /get?from=instagram is counted as "instagram" in App
   Store Connect (campaign) and in Play Console (utm_source). Any tag works, no
   need to add it here. Without one it is the QR code, which carries no tag.
+
+  Also what ceruapp.com/bill/<token> shows: the QR code of a quick split in the
+  app, scanned by someone who does not have Ceru yet. Counted as "quick-split".
 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ceru">
@@ -32,10 +35,11 @@
 <meta name="twitter:description" content="Say it or snap the receipt. Ceru works out who owes whom. Free on the App Store and Google Play, no ads.">
 <meta name="twitter:image" content="https://ceruapp.com/og-receipt.jpg">
 <meta name="apple-itunes-app" content="app-id=6759336973">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
   var from = (new URLSearchParams(location.search).get("from") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+  if (/^\/bill\//.test(location.pathname)) from = "quick-split";
   var stores = {
     ios: "https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&ct=" + (from || "site-qr") + "&mt=8",
     android: "https://play.google.com/store/apps/details?id=com.splitai.app&referrer=" +
@@ -54,7 +58,7 @@
 <body>
 <main>
   <div>
-    <img src="icon.png" alt="">
+    <img src="/icon.png" alt="">
     <p>Opening the store…</p>
     <p><a id="ios" href="https://apps.apple.com/app/apple-store/id6759336973?pt=128566714&amp;ct=site-qr&amp;mt=8">Open Ceru on the App Store</a></p>
     <p><a id="android" href="https://play.google.com/store/apps/details?id=com.splitai.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dqr">Get Ceru on Google Play</a></p>

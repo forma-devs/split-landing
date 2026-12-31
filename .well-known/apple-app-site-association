@@ -17,6 +17,10 @@
           {
             "/": "/invite/*",
             "comment": "Named-guest invite, which the app builds directly once EXPO_PUBLIC_APP_LINK_DOMAIN is set"
+          },
+          {
+            "/": "/bill/*",
+            "comment": "QR code of a quick split: the bill opens in the app for whoever scans it"
           }
         ]
       }
